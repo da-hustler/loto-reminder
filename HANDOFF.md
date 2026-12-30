@@ -20,6 +20,8 @@ Version one is built on the branch `feature/version-one` and is waiting for revi
 - **Plain HTML, CSS, and JavaScript.** No frameworks, build step, or dependencies.
 - **The safety notice cannot be dismissed.** Finishing all steps never says that
   equipment is safe.
+- **No absolute safety claims.** Step 6 is "Verify isolation", not "zero energy".
+  Steps point to the official, machine-specific procedure.
 - **"Reviewed", not "done".** Check marks track learning, not real lockout work.
 - **Editing a step clears its check mark,** because the new wording has not been
   reviewed yet.
@@ -29,7 +31,8 @@ Version one is built on the branch `feature/version-one` and is waiting for revi
 - **Offline copy first.** The app loads its saved copy before the network, so it
   works with poor signal. The cost: `VERSION` in `sw.js` must change whenever an
   app file changes.
-- **Data stays in `localStorage`** under the key `loto-reminder-v1`.
+- **Data stays in `localStorage`** under the key `loto-reminder-v2`. Wording is saved
+  only for edited steps, so corrections to the original wording reach everyone else.
 
 ## Testing
 
@@ -43,6 +46,7 @@ screen (390 × 844). All checks passed:
 - Vibration called only when chosen (simulated, not felt on a device)
 - App opens and works with the web server stopped
 - Clear messages when storage, offline support, or vibration is missing
+- Wording is stored only for edited steps
 - Damaged saved data, and double-size text on a 320-pixel screen
 
 **Not tested:** real iPhone or Android devices, Safari, Firefox, screen readers,
@@ -59,7 +63,8 @@ and adding the app to a home screen.
 ## Next steps
 
 1. Review and merge the version one pull request.
-2. Have a qualified safety person review the wording of the six steps.
+2. Have a qualified safety person review the six steps. **Required before any
+   workplace use.**
 3. Choose where to host the app, then test it on a real iPhone and Android phone.
 
 ## Questions for the owner

@@ -5,7 +5,7 @@
    IMPORTANT: change VERSION each time any app file changes. Otherwise people
    who already use the app will keep seeing the old copy. */
 
-const VERSION = "1";
+const VERSION = "2";
 const PREFIX = "loto-reminder-";
 const CACHE = PREFIX + VERSION;
 

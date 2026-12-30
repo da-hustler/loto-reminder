@@ -6,7 +6,7 @@
 const ORIGINAL_STEPS = [
   {
     title: "Prepare",
-    text: "Find the official procedure for this exact machine. Learn every type of energy it uses, the hazards, and how each one is controlled. Affected people are told before the lockout begins."
+    text: "Find the official procedure for this exact machine. Learn every type of energy it uses, the hazards, and how each one is controlled. Gather the locks, tags, and other devices the procedure calls for. Affected people are told before the lockout begins."
   },
   {
     title: "Shut down",
@@ -18,21 +18,21 @@ const ORIGINAL_STEPS = [
   },
   {
     title: "Lock and tag",
-    text: "Each authorized worker puts their own lock and tag on each isolating device, as the procedure says. The lock holds the device in the safe or off position."
+    text: "Only authorized employees apply locks and tags. They follow the machine-specific procedure, which says which devices to use, where they go, and who applies them. Locks hold each isolating device in the safe or off position."
   },
   {
     title: "Release stored energy",
-    text: "Energy can remain after shutdown. Think of pressure, springs, raised parts, capacitors, and heat. It must be released, blocked, or made safe, and checked again if it can build back up."
+    text: "Energy can remain after shutdown. Think of pressure, springs, raised parts, capacitors, and heat. Hazardous stored energy must be relieved, disconnected, restrained, or otherwise made safe, as the official procedure says. If it can build back up, checking continues."
   },
   {
-    title: "Verify zero energy",
-    text: "Before any work starts, an authorized worker confirms that the machine is isolated and has no energy left, using the method in the official procedure."
+    title: "Verify isolation",
+    text: "Before any work starts, an authorized employee verifies that the machine is isolated and that hazardous stored energy is controlled, using the method in the official procedure."
   }
 ];
 
 /* ---------- 2. Saving on this device ---------- */
 
-const STORAGE_KEY = "loto-reminder-v1";
+const STORAGE_KEY = "loto-reminder-v2";
 const REMINDER_CHOICES = [1, 5, 10, 15, 30, 60]; // minutes, same as index.html
 
 function newState() {
@@ -70,9 +70,20 @@ function loadState() {
   return state;
 }
 
+// Save wording only for steps the person has edited. Everyone else then gets
+// any later corrections to the original wording.
+function dataToSave() {
+  const steps = state.steps.map((step, index) => {
+    const original = ORIGINAL_STEPS[index];
+    const edited = step.title !== original.title || step.text !== original.text;
+    return edited ? step : { done: step.done };
+  });
+  return { ...state, steps };
+}
+
 function saveState() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave()));
     get("storage-message").hidden = true;
   } catch (error) {
     get("storage-message").hidden = false;

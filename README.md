@@ -68,7 +68,10 @@ people who already use the app will keep seeing the old copy.
 The starting wording is a plain-language summary based on the general order in
 OSHA's lockout/tagout standard,
 [29 CFR 1910.147](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147).
-It has not been reviewed by a safety professional. Rules differ by country and site.
+Rules differ by country and site.
+
+**Not yet reviewed by a qualified safety person. That review is required before
+any workplace use**, and again whenever the wording changes.
 
 ## Contributing
 

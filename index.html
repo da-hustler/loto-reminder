@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LOTO Reminder</title>
+  <meta name="description" content="A simple offline aid for learning and remembering lockout/tagout steps.">
+  <meta name="theme-color" content="#ffd23f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Safety notice: always shown, and there is no way to dismiss it. -->
+  <aside class="safety" aria-label="Safety notice">
+    <strong>Learning and reminder aid only.</strong>
+    Never a substitute for site-specific procedures, machine-specific
+    instructions, or authorized training.
+  </aside>
+
+  <main>
+    <h1>LOTO Reminder</h1>
+
+    <noscript>
+      <p class="message">This app needs JavaScript. Please turn it on in your browser settings.</p>
+    </noscript>
+
+    <p id="storage-message" class="message" hidden>
+      This browser is not letting the app save. Your edits and progress will
+      be lost when you close this page.
+    </p>
+
+    <!-- Progress: app.js adds one button per step. -->
+    <nav aria-label="Steps">
+      <ol id="step-list" class="step-list"></ol>
+      <p id="progress-text" class="progress-text" role="status"></p>
+    </nav>
+
+    <!-- The current step -->
+    <section id="step-view" class="card" aria-labelledby="step-title">
+      <p id="step-count" class="step-count"></p>
+      <h2 id="step-title" tabindex="-1"></h2>
+      <p id="step-text" class="step-text"></p>
+
+      <label class="check">
+        <input type="checkbox" id="step-done">
+        <span>I have reviewed this step</span>
+      </label>
+
+      <button type="button" id="edit-button" class="quiet">Edit this step</button>
+    </section>
+
+    <!-- The edit form takes the place of the step while editing. -->
+    <form id="edit-form" class="card" hidden>
+      <h2 id="edit-heading"></h2>
+
+      <label for="edit-title">Step name</label>
+      <input type="text" id="edit-title" maxlength="60" autocomplete="off">
+
+      <label for="edit-text">What to remember</label>
+      <textarea id="edit-text" rows="7" maxlength="1000"></textarea>
+
+      <p id="edit-error" class="error" role="alert"></p>
+
+      <button type="submit" class="primary">Save</button>
+      <button type="button" id="cancel-edit">Cancel</button>
+      <button type="button" id="restore-button" class="quiet">Fill in the original wording</button>
+    </form>
+
+    <div id="step-buttons" class="step-buttons">
+      <button type="button" id="back-button">Back</button>
+      <button type="button" id="next-button" class="primary">Next</button>
+    </div>
+
+    <p class="note">
+      These steps are for training only. A qualified safety person must review
+      them before any workplace use.
+    </p>
+
+    <p id="finished-message" class="message" hidden>
+      <strong>You have reviewed all six steps.</strong>
+      This does not mean any equipment is safe to work on. Follow your site's
+      official procedure.
+    </p>
+
+    <details id="settings" class="card">
+      <summary>Reminders</summary>
+
+      <label class="check">
+        <input type="checkbox" id="reminder-on">
+        <span>Remind me now and then</span>
+      </label>
+
+      <label for="reminder-minutes">How often</label>
+      <select id="reminder-minutes">
+        <option value="1">Every minute</option>
+        <option value="5">Every 5 minutes</option>
+        <option value="10">Every 10 minutes</option>
+        <option value="15">Every 15 minutes</option>
+        <option value="30">Every 30 minutes</option>
+        <option value="60">Every hour</option>
+      </select>
+
+      <label class="check">
+        <input type="checkbox" id="vibrate-on">
+        <span>Vibrate too</span>
+      </label>
+      <p id="vibrate-note" class="note"></p>
+
+      <button type="button" id="try-reminder">Show me an example</button>
+
+      <p class="note">
+        Reminders only work while this app is open on your screen. Do not rely
+        on them for safety-critical timing.
+      </p>
+    </details>
+
+    <button type="button" id="reset-button" class="quiet">Reset progress</button>
+
+    <p id="offline-status" class="note" role="status"></p>
+    <p class="note">
+      Your edits and progress stay on this device. Do not enter private or
+      confidential information.
+    </p>
+  </main>
+
+  <!-- The reminder. It appears at the bottom and never blocks the page. -->
+  <div class="reminder-area" role="status">
+    <div id="reminder" class="reminder" hidden>
+      <p id="reminder-text"></p>
+      <button type="button" id="close-reminder">OK</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
